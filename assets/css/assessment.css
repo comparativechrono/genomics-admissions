@@ -105,6 +105,7 @@ body.playing { overflow: hidden; }
 /* (the count stays in view at the bottom of the window while a long answer is being written) */
 .box-foot { display: flex; justify-content: space-between; gap: 1em; padding: 0.2em 0.9em 0.45em; font-size: 0.86em; line-height: 1.35; min-height: 1.9em; position: sticky; bottom: 0; background: var(--paper); border-radius: 0 0 0.45em 0.45em; }
 .box-note { color: var(--stop); font-weight: 650; }
+.boxes .box-foot { position: static; } /* (short boxes: their count needn't stay in view) */
 .box-count { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .box-count.full { color: var(--stop); font-weight: 700; }
 .box.refused { animation: refused 0.5s; }
