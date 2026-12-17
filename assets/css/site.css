@@ -1,0 +1,139 @@
+/* =====================================================================
+   The look that the two pages share, and the first page.
+   One typeface, Atkinson Hyperlegible Next, drawn so that letters aren't
+   mistaken for each other. The colours are those of a stained chromosome:
+   dark and pale bands of one green-grey, an amber marker for the time,
+   and red only for what isn't allowed or has gone wrong.
+   ===================================================================== */
+@font-face { font-family: 'Atkinson'; font-style: normal; font-display: swap; font-weight: 200 800; src: url(../fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Atkinson'; font-style: normal; font-display: swap; font-weight: 200 800; src: url(../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --ink: #14231f;
+  --soft: #4a5d57;
+  --paper: #ffffff;
+  --wash: #edf3f1;
+  --line: #c9d6d1;
+  --edge: #71867f;
+  --act: #0b6150;
+  --act-dark: #084a3d;
+  --on-act: #ffffff;
+  --b1: #20403a;
+  --b2: #55776e;
+  --b3: #9db5ad;
+  --b4: #d3dfdb;
+  --now: #d98a00;
+  --stop: #a12a1b;
+  --stop-wash: #fbeeec;
+  --focus: #0b6150;
+  --font: 'Atkinson', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.012em; text-wrap: balance; margin: 0; }
+h1:focus, h2:focus { outline: none; }
+p { margin: 0 0 1em; }
+a { color: var(--act); text-underline-offset: 0.15em; }
+a:hover { color: var(--act-dark); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 9; }
+.ic { flex: none; display: block; }
+.measure { max-width: 68ch; }
+.lede { font-size: 1.22rem; line-height: 1.5; max-width: 60ch; }
+.error { color: var(--stop); font-weight: 650; margin: 0.6rem 0; }
+.error:empty { margin: 0; }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; padding: 0.55em 1.1em; border: 1.5px solid var(--edge); border-radius: 0.45em; background: var(--paper); color: var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; cursor: pointer; }
+.btn:hover { border-color: var(--ink); color: var(--ink); }
+.btn.primary { background: var(--act); border-color: var(--act); color: var(--on-act); }
+.btn.primary:hover { background: var(--act-dark); border-color: var(--act-dark); }
+.btn.big { font-size: 1.1rem; padding: 0.7em 1.35em; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--act); text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+.acts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
+
+/* ---------- the minutes, as a chromosome ---------- */
+.ideogram { width: 100%; line-height: 0; }
+.ideogram svg { display: block; overflow: visible; }
+.band.b1 { fill: var(--b1); }
+.band.b2 { fill: var(--b2); }
+.band.b3 { fill: var(--b3); }
+.band.b4 { fill: var(--b4); }
+.ideogram .outline { fill: none; stroke: var(--b1); stroke-width: 1.5; }
+.ideogram .used { fill: var(--paper); opacity: 0.8; }
+.ideogram .here { fill: var(--ink); }
+.ideogram .now { stroke: var(--now); stroke-width: 2.5; fill: var(--now); stroke-linejoin: round; }
+.ideogram .letter { font: 650 12px var(--font); fill: var(--soft); }
+
+/* ---------- the rules ---------- */
+.rules { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); margin: 1.5rem 0; border-radius: 0.6rem; overflow: hidden; }
+.rules-col { padding: 1.4rem 1.6rem 1rem; }
+.rules-col.can { background: var(--wash); }
+.rules-col.cannot { background: var(--stop-wash); }
+.rules h3 { font-size: 1.25rem; }
+.cannot h3 { color: var(--stop); }
+.rules ul { list-style: none; margin: 0.9rem 0 0; padding: 0; }
+.rules li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.5rem; margin: 0 0 0.7rem; line-height: 1.45; }
+.rules-ic { color: var(--act); padding-top: 0.15em; }
+.cannot .rules-ic { color: var(--stop); }
+
+/* ---------- dialogs ---------- */
+.dlg { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); padding: 0; border: 0; border-radius: 0.6rem; background: var(--paper); color: var(--ink); overflow: auto; }
+.dlg.wide { width: min(58rem, calc(100vw - 2rem)); }
+.dlg::backdrop { background: rgb(20 35 31 / 0.55); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.4rem 0; }
+.dlg-head h2 { font-size: 1.4rem; }
+.dlg-x { border: 0; background: none; padding: 0.35rem; border-radius: 0.4rem; cursor: pointer; }
+.dlg-x:hover { background: var(--wash); }
+.dlg-body { padding: 0.9rem 1.4rem 1.4rem; }
+.dlg-body > div > :last-child { margin-bottom: 0; }
+.dlg-acts { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.4rem; }
+
+/* =====================================================================
+   The first page
+   ===================================================================== */
+.wide { max-width: 69rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
+.hero { padding: clamp(2.5rem, 7vw, 5rem) 0 1rem; }
+.hero .for { color: var(--soft); margin: 0 0 0.6rem; }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 750; letter-spacing: -0.03em; margin-bottom: 1.3rem; }
+.picture { margin: 2.4rem 0 0.8rem; animation: develop 1.5s cubic-bezier(0.3, 0, 0.2, 1) both; }
+@keyframes develop { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .picture { animation: none; } html { scroll-behavior: auto; } }
+.parts { display: grid; grid-template-columns: var(--columns); gap: 0; line-height: 1.4; }
+.part { display: flex; flex-direction: column; padding-right: 1.4rem; font-size: 0.98rem; }
+.part b { font-size: 1.1rem; }
+.part-min { color: var(--soft); }
+.part span:last-child:not(.part-min) { margin-top: 0.35rem; }
+.part:last-child { padding-right: 0; }
+.hero .acts { margin: 2.2rem 0 0.8rem; }
+.when { color: var(--soft); min-height: 1.6em; }
+.home section { padding-top: 3.2rem; }
+.home section h2 { font-size: clamp(1.6rem, 3.6vw, 2.15rem); margin-bottom: 1rem; }
+.looking { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 3rem; margin: 0 0 1.6rem; max-width: 60rem; }
+.looking dt { font-weight: 700; font-size: 1.12rem; }
+.looking dd { margin: 0.1rem 0 0; }
+.steps { padding-left: 1.6rem; margin: 0; }
+.steps li { margin-bottom: 0.8rem; padding-left: 0.4rem; }
+.steps li::marker { font-weight: 750; color: var(--act); }
+.checks { list-style: none; margin: 0; padding: 0; max-width: 68ch; }
+.checks li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.6rem; padding: 0.35rem 0; }
+.checks-ic { padding-top: 0.2em; color: var(--act); }
+.checks .no .checks-ic { color: var(--stop); }
+.checks .maybe .checks-ic { color: #8a5800; }
+.verdict { font-weight: 700; margin: 0.6rem 0 0; }
+.verdict:empty { display: none; }
+
+@media (max-width: 46rem) {
+  .rules { grid-template-columns: minmax(0, 1fr); }
+  .rules-col { padding: 1.2rem 1.2rem 0.7rem; }
+  .parts { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin-top: 1.2rem; }
+  .part { padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .part span:last-child:not(.part-min) { grid-column: 1 / -1; margin: 0; }
+  .looking { grid-template-columns: minmax(0, 1fr); }
+}

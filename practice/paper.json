@@ -1,0 +1,84 @@
+{
+  "id": "PRACTICE",
+  "title": "Practice version",
+  "minutes": 12,
+  "checkMinutes": 1,
+  "parts": [
+    {
+      "id": "A",
+      "title": "Reasoning",
+      "minutes": 3,
+      "questions": [
+        {
+          "id": "A1", "type": "choice", "marks": 1,
+          "title": "Free breakfasts",
+          "text": "<p>Read this argument.</p><blockquote>This year a school gave every pupil a free breakfast. Exam results went up. So the breakfasts improved the results.</blockquote><p>Which of these must the argument be taking for granted (in other words, assuming without saying so)?</p>",
+          "options": [
+            { "id": "a", "t": "The pupils had never eaten breakfast before." },
+            { "id": "b", "t": "The pupils enjoyed the breakfasts." },
+            { "id": "c", "t": "Nothing else that changed this year explains the better results." },
+            { "id": "d", "t": "Free breakfasts cost less than extra lessons." }
+          ],
+          "answer": "c",
+          "why": "The argument goes from “one thing followed the other” to “one thing caused the other”. That only works if nothing else could explain the change, such as a new teacher or an easier exam."
+        },
+        {
+          "id": "A2", "type": "choice", "marks": 1,
+          "title": "Three wrong labels",
+          "text": "<p>Three jars are labelled <b>Red</b>, <b>Blue</b> and <b>Mixed</b>. One holds only red beads, one only blue beads, and one holds both. Every label is on the wrong jar.</p><p>You may take one bead from one jar, without looking inside. Which jar should you take it from to be sure of working out what’s in all three?</p>",
+          "options": [
+            { "id": "a", "t": "The jar labelled Red" },
+            { "id": "b", "t": "The jar labelled Blue" },
+            { "id": "c", "t": "The jar labelled Mixed" },
+            { "id": "d", "t": "One bead is never enough to be sure" }
+          ],
+          "answer": "c",
+          "why": "The jar labelled Mixed cannot be the mixed one, so a single bead tells you its colour. Say it’s red. The jar labelled Blue cannot be blue and is not red, so it’s the mixed one, and the jar labelled Red is blue."
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "An unexpected finding",
+      "minutes": 5,
+      "passageTitle": "The ward where people sleep",
+      "passage": "<p class=\"note\">This hospital is invented. Everything you need is here.</p><p>A hospital has two wards that treat the same illnesses. For a year, patients wore wristbands that work out how long a person has slept from how much they move. On average, patients on Ward 1 slept an hour longer each night than patients on Ward 2.</p><p>The hospital also knows that:</p><ul><li>new patients go to whichever ward has a free bed</li><li>Ward 1 bought its wristbands two years after Ward 2</li><li>Ward 2 is next to the ambulance entrance.</li></ul>",
+      "questions": [
+        {
+          "id": "B1", "type": "list", "marks": 8, "minutes": 5, "boxes": 3, "words": 35,
+          "title": "Explain the difference",
+          "boxLabel": "Explanation",
+          "firstBoxNote": "the one you find most interesting",
+          "text": "<p>Why might the wristbands show an extra hour of sleep on Ward 1?</p><p>Give up to three explanations that are <b>different in kind</b>, not three versions of one idea. A sentence or two is enough for each. An explanation does not have to be likely, but it does have to be possible.</p>",
+          "marksNote": "In the real assessment, half of the marks for a question like this are for how different your explanations are from each other, and half for how original they are.",
+          "after": "<p>Most people think of noise from the ambulances, which is a good start. Explanations that are different in kind might be that the newer wristbands measure sleep differently, so that nobody really slept longer; that beds on Ward 2 tend to come free at the times when the sickest people arrive; or that people on Ward 1 only lie stiller, perhaps because of a medicine, and the wristband takes stillness for sleep. Each of those would lead you to check something different, and that’s what we mean by range.</p>"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "A decision",
+      "minutes": 3,
+      "passageTitle": "Who gets the quiet ward?",
+      "passage": "<p>A nurse suggests moving everyone who sleeps badly to Ward 1. A doctor says that beds should go on being given to whoever comes next, because that’s fair.</p>",
+      "questions": [
+        {
+          "id": "C1", "type": "text", "marks": 16, "minutes": 3, "words": 80, "lines": 7,
+          "title": "What would you advise?",
+          "text": "<ul><li>Say what you’d decide, and give your main reason.</li><li>Give the strongest argument <b>against</b> your decision.</li><li>Suggest something useful that neither of them has thought of.</li></ul>",
+          "marksNote": "Spelling and grammar are not marked, here or in the real assessment.",
+          "after": "<p>There’s no right answer to a question like this. A strong one takes a clear position, puts the other side in words that the other person would accept, and adds an idea that is not just a compromise between the two. Here that might be to swap the two wards’ wristbands for a week first, to find out whether there’s a difference in sleep at all.</p>"
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    { "id": "B1-range", "question": "B1", "label": "Range", "max": 4 },
+    { "id": "B1-original", "question": "B1", "label": "Originality", "max": 4 },
+    { "id": "C1-decision", "question": "C1", "label": "Decision and reasons", "max": 4 },
+    { "id": "C1-other", "question": "C1", "label": "The other side", "max": 4 },
+    { "id": "C1-original", "question": "C1", "label": "Original suggestion", "max": 4 },
+    { "id": "clear", "question": "C1", "label": "Easy to follow", "max": 4 }
+  ],
+  "look": { "awayTimes": 3, "awaySeconds": 90, "awayLongest": 45, "choiceShare": 1, "choiceSeconds": 10, "words": 50, "pace": 50, "corrections": 1, "inside": 5 }
+}

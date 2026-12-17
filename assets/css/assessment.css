@@ -1,0 +1,184 @@
+/* =====================================================================
+   The assessment: signing in, the rules, the questions, the last page and
+   the receipt. While the questions are on the screen, everything is sized
+   from the applicant's own text size, and coloured from their colours.
+   ===================================================================== */
+
+/* ---------- the plain pages ---------- */
+.sheet { max-width: 52rem; margin: 0 auto; padding: clamp(1.8rem, 5vw, 3.6rem) 1.5rem 5rem; }
+.sheet h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 750; letter-spacing: -0.025em; margin-bottom: 0.9rem; }
+.sheet h2 { font-size: 1.55rem; margin: 2.4rem 0 0.8rem; }
+.sheet h3 { font-size: 1.15rem; }
+.sheet > p, .sheet > .plain { max-width: 68ch; }
+.sheet .ideogram { margin: 1.6rem 0 1.4rem; }
+.practice-tag { display: inline-block; background: var(--now); color: #14231f; font-weight: 650; padding: 0.15em 0.7em; border-radius: 0.3em; margin: 0 0 1.4rem; }
+.plain { margin: 0 0 1em; padding-left: 1.25rem; }
+.plain li { margin-bottom: 0.45rem; }
+.quiet { margin-top: 3rem; font-size: 0.95rem; }
+.code { font-size: 1.15em; letter-spacing: 0.04em; }
+.after { border-top: 1px solid var(--line); padding: 1rem 0 0.2rem; max-width: 68ch; }
+.after h3 { margin-bottom: 0.4rem; }
+
+/* ---------- forms ---------- */
+.form { max-width: 28rem; margin-top: 1.6rem; }
+.field { display: block; margin: 0 0 1.15rem; }
+.field-l { display: block; font-weight: 650; }
+.field-h { display: block; color: var(--soft); font-size: 0.95rem; line-height: 1.4; }
+.field input, .field select { width: 100%; margin-top: 0.3rem; padding: 0.55em 0.7em; border: 1.5px solid var(--edge); border-radius: 0.4em; background: var(--paper); }
+.tick { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.4rem; align-items: start; padding: 0.45rem 0; cursor: pointer; }
+.tick input { width: 1.2rem; height: 1.2rem; margin: 0.2rem 0 0; accent-color: var(--act); }
+
+/* =====================================================================
+   The player
+   ===================================================================== */
+body.playing { overflow: hidden; }
+.player { --fs: 17px; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--wash); color: var(--ink); font-size: var(--fs); }
+.player[data-size='large'] { --fs: 20px; }
+.player[data-size='xlarge'] { --fs: 24px; }
+.player ::selection { background: var(--now); color: #14231f; }
+
+/* the bar at the top: who, the time, and the tools */
+.bar { display: grid; grid-template-columns: auto minmax(10rem, 1fr) auto auto; align-items: center; gap: 0 1.6rem; padding: 0.55rem 1.2rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar-who { display: flex; flex-direction: column; line-height: 1.25; max-width: 14rem; }
+.bar-who b, .bar-who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-who span { color: var(--soft); font-size: 0.85em; }
+.bar-time { max-width: 44rem; width: 100%; justify-self: center; }
+.no-time .bar-time { visibility: hidden; }
+.clock { display: block; min-width: 6.2em; text-align: right; font-weight: 700; font-size: 1.2em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock.soon { background: var(--now); color: #14231f; padding: 0.1em 0.5em; border-radius: 0.3em; text-align: center; }
+.clock.last { background: var(--stop); color: #fff; padding: 0.1em 0.5em; border-radius: 0.3em; text-align: center; }
+.bar-tools { display: flex; align-items: center; gap: 0.6rem; }
+.status { color: var(--soft); font-size: 0.85em; line-height: 1.25; max-width: 11.5rem; min-width: 6.4rem; text-align: right; }
+.status.bad { color: var(--stop); font-weight: 650; }
+.tool { font-size: 0.92em; padding: 0.45em 0.8em; }
+
+/* the question, and what there is to read beside it */
+.stage { overflow: hidden; min-height: 0; }
+.one { height: 100%; overflow: auto; padding: 1.6rem 1.2rem 2.4rem; }
+.one .q { max-width: 50rem; margin: 0 auto; }
+.two { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+.two > * { overflow: auto; padding: 1.6rem clamp(1.2rem, 2.4vw, 2.2rem) 2.4rem; }
+.passage { line-height: 1.52; }
+.passage p { margin-bottom: 0.75em; }
+/* (a shadow at the top or the bottom edge, when there is more to read that way) */
+.passage, .two .q { background: linear-gradient(var(--bg) 40%, transparent) 0 0 / 100% 48px, linear-gradient(transparent, var(--bg) 60%) 0 100% / 100% 48px, linear-gradient(rgb(20 35 31 / 0.2), transparent) 0 0 / 100% 14px, linear-gradient(transparent, rgb(20 35 31 / 0.2)) 0 100% / 100% 14px, var(--bg); background-repeat: no-repeat; background-attachment: local, local, scroll, scroll, scroll; }
+.passage { --bg: var(--wash); }
+.two .q { --bg: var(--paper); }
+.passage > div, .passage > h2 { max-width: 38em; margin-left: auto; }
+.passage h2 { font-size: 1.45em; margin-bottom: 0.6em; }
+.passage .note { color: var(--soft); font-size: 0.94em; }
+.passage li, .q-text li { margin-bottom: 0.35em; }
+.passage ul, .q-text ul { margin: 0 0 1em; padding-left: 1.2em; }
+.two .q > * { max-width: 44em; }
+.one .q { background: var(--paper); border-radius: 0.6rem; padding: 1.7rem 2rem 1.6rem; }
+.q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.9em; }
+.q-title, .one .q > h1 { font-size: 1.45em; }
+.one .q > h1 { margin-bottom: 0.6em; }
+.q-id { display: inline-block; background: var(--b1); color: #fff; border-radius: 0.25em; padding: 0.06em 0.42em; margin-right: 0.3em; font-size: 0.82em; vertical-align: 0.08em; }
+.q-text p { margin-bottom: 0.8em; }
+.q-text blockquote { margin: 0 0 1em; padding: 0.1em 0 0.1em 1.1em; border-left: 4px solid var(--b3); }
+.q-marks { color: var(--soft); font-size: 0.92em; margin: 1em 0 0; }
+.flag { flex: none; display: inline-flex; align-items: center; gap: 0.35em; border: 0; background: none; color: var(--soft); font-size: 0.86em; padding: 0.35em 0.5em; border-radius: 0.35em; cursor: pointer; }
+.flag:hover { background: var(--wash); color: var(--ink); }
+.flag[aria-pressed='true'] { color: var(--ink); font-weight: 650; }
+.flag[aria-pressed='true'] .ic { color: var(--now); }
+/* (the questions can't be selected, so they can't be copied; screen readers aren't affected) */
+.passage, .q-text, .q-title, .choices, .q-marks, .box-label { user-select: none; -webkit-user-select: none; }
+
+.choices { border: 0; margin: 1.1em 0 0; padding: 0; display: grid; gap: 0.55em; }
+.choice { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); gap: 0.5em; align-items: start; padding: 0.7em 0.9em; border: 1.5px solid var(--line); border-radius: 0.45em; cursor: pointer; line-height: 1.45; }
+.choice:hover { border-color: var(--edge); }
+.choice input { width: 1.15em; height: 1.15em; margin: 0.14em 0 0; accent-color: var(--act); }
+.choice:has(input:checked) { border-color: var(--act); background: var(--wash); box-shadow: inset 0 0 0 1px var(--act); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice input:focus-visible { outline: none; }
+
+/* the answer boxes */
+.box { border: 1.5px solid var(--edge); border-radius: 0.45em; background: var(--paper); margin-top: 0.3em; }
+.box:focus-within { border-color: var(--focus); box-shadow: 0 0 0 2px var(--focus); }
+.box-area { display: block; width: 100%; resize: vertical; border: 0; border-radius: 0.45em 0.45em 0 0; padding: 0.7em 0.9em; background: transparent; line-height: 1.6; outline: none; min-height: 3em; }
+.box.locked, .box.locked .box-foot { background: var(--wash); }
+/* (the count stays in view at the bottom of the window while a long answer is being written) */
+.box-foot { display: flex; justify-content: space-between; gap: 1em; padding: 0.2em 0.9em 0.45em; font-size: 0.86em; line-height: 1.35; min-height: 1.9em; position: sticky; bottom: 0; background: var(--paper); border-radius: 0 0 0.45em 0.45em; }
+.box-note { color: var(--stop); font-weight: 650; }
+.box-count { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.box-count.full { color: var(--stop); font-weight: 700; }
+.box.refused { animation: refused 0.5s; }
+@keyframes refused { 30% { border-color: var(--stop); box-shadow: 0 0 0 3px var(--stop); } }
+@media (prefers-reduced-motion: reduce) { .box.refused { animation: none; } }
+.boxes { list-style: none; margin: 1.1em 0 0; padding: 0; }
+.boxes li { margin-bottom: 0.85em; }
+.box-label { font-weight: 650; }
+
+/* the bar at the bottom: the questions, part by part */
+.trail { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.2rem; padding: 0.5rem 1.2rem 0.65rem; background: var(--paper); border-top: 1px solid var(--line); }
+.trail-parts { display: flex; gap: 0.5rem 2rem; min-width: 0; overflow-x: auto; padding: 4px 4px 4px; margin: -4px; }
+.trail-name { display: block; font-size: 0.82em; color: var(--soft); white-space: nowrap; margin-bottom: 0.15rem; }
+.trail-dots { display: flex; gap: 0.35rem; }
+.dot { position: relative; min-width: 2.7em; padding: 0.32em 0.4em; border: 1.5px solid var(--edge); border-radius: 0.4em; background: var(--paper); font-weight: 650; font-size: 0.95em; cursor: pointer; }
+.dot:hover { border-color: var(--ink); }
+.dot.done { background: var(--b4); border-color: var(--b2); }
+.dot.here { background: var(--b1); border-color: var(--b1); color: #fff; }
+.dot.flagged::after { content: ''; position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--now); border: 2px solid var(--paper); }
+.trail-steps { display: flex; gap: 0.6rem; }
+.step { min-width: 6.2em; }
+
+/* the last page */
+.check { list-style: none; margin: 1.2em 0 1.6em; padding: 0; border-top: 1px solid var(--line); }
+.check li { border-bottom: 1px solid var(--line); }
+.check button { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) auto; gap: 0.6em; width: 100%; text-align: left; border: 0; background: none; padding: 0.5em 0.3em; cursor: pointer; }
+.check button:hover { background: var(--wash); }
+.check-state { color: var(--soft); }
+.check-state.no { color: var(--stop); font-weight: 650; }
+.timeup { background: var(--stop-wash); border-left: 5px solid var(--stop); padding: 0.8em 1em; border-radius: 0 0.4em 0.4em 0; }
+.one .form { margin-top: 0; max-width: none; }
+.one .field { max-width: 22rem; }
+
+/* the options */
+.opt { border: 0; padding: 0; margin: 0 0 1.2rem; }
+.opt legend { font-weight: 700; padding: 0; margin-bottom: 0.3rem; }
+.opt label { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 1.2rem 0.3rem 0; cursor: pointer; }
+.opt input { accent-color: var(--act); width: 1.05rem; height: 1.05rem; margin: 0; }
+
+/* ---------- the applicant's colours ---------- */
+.player[data-colours='inverted'] { --paper: #000; --wash: #1a1a1a; --ink: #fff; --soft: #d6d6d6; --line: #5a5a5a; --edge: #a8a8a8; --act: #8fe0cb; --act-dark: #b8eee0; --on-act: #000; --focus: #8fe0cb; --b1: #e4e4e4; --b2: #a5a5a5; --b3: #6e6e6e; --b4: #3d3d3d; --now: #ffb52e; --stop: #ff9d8f; --stop-wash: #3a120c; }
+.player[data-colours='yellow'] { --paper: #000; --wash: #141400; --ink: #ff0; --soft: #ff0; --line: #8c8c00; --edge: #ff0; --act: #ff0; --act-dark: #ffff8a; --on-act: #000; --focus: #fff; --b1: #ff0; --b2: #baba00; --b3: #7d7d00; --b4: #454500; --now: #fff; --stop: #ffb3a8; --stop-wash: #330d00; }
+.player[data-colours='cream'] { --paper: #fdf4dc; --wash: #f4e8c6; --ink: #000; --soft: #38311f; --line: #cdbd90; --edge: #77694a; }
+.player[data-colours='blue'] { --paper: #dcebf8; --wash: #c9dff2; --ink: #000; --soft: #1d2b38; --line: #93b4d1; --edge: #4d6b86; }
+.player[data-colours='inverted'] .q-id, .player[data-colours='yellow'] .q-id, .player[data-colours='inverted'] .dot.here, .player[data-colours='yellow'] .dot.here, .player[data-colours='inverted'] .clock.last, .player[data-colours='yellow'] .clock.last { color: #000; }
+.player .choice, .player .btn { color: var(--ink); }
+.player .btn.primary { color: var(--on-act); }
+
+/* ---------- narrow windows ---------- */
+@media (max-width: 68rem) {
+  .bar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.3rem 1rem; }
+  .bar-time { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+}
+@media (max-width: 56rem) {
+  .two { display: block; overflow: auto; }
+  .two > * { overflow: visible; padding: 1.2rem 1.1rem 1.6rem; }
+  .passage > div, .passage > h2 { margin-left: 0; max-width: none; }
+  .one { padding: 0.8rem 0.6rem 1.6rem; }
+  .one .q { padding: 1.2rem 1.1rem; }
+  .flag span { display: none; }
+  .trail { gap: 0.6rem; padding: 0.4rem 0.7rem 0.5rem; }
+  .trail-name { display: none; }
+  .trail-parts { gap: 0.9rem; }
+  .step { min-width: 0; padding: 0.5em 0.6em; }
+  .trail-steps .btn:first-child span { display: none; }
+  .bar { padding: 0.45rem 0.8rem; }
+  .tool .ic { display: none; }
+  .status { max-width: 8rem; }
+  .check button { grid-template-columns: 2.4em minmax(0, 1fr); }
+  .check-state { grid-column: 2; }
+}
+@media (max-width: 34rem) {
+  .bar-who span { display: none; }
+  .bar-tools .status:not(.bad) { display: none; }
+}
+
+/* nothing of the assessment can be printed */
+@media print {
+  body.playing * { display: none !important; }
+  body.playing::after { content: 'The assessment cannot be printed.'; }
+}

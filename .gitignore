@@ -1,0 +1,10 @@
+# The real questions and answers never go in this repository: it is public, and so is the site.
+Paper.gs
+Paper*.gs
+private/
+*.private.*
+
+# test screenshots
+test/out/
+node_modules/
+.DS_Store
