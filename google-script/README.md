@@ -40,7 +40,7 @@ Ask a colleague in another country, or on another network, to run the check too.
 In the register:
 
 - ***Candidates*** is the list of applicants. Paste in their application numbers and, if you like, their names. Nobody else can start. If there is a name, the applicant has to type one that shares a word with it. *Extra time* is a percentage: 25 gives 57 minutes for 45.
-- ***Settings*** has the password, and the opening and closing times (London time). Nobody can start outside them. Anyone who starts before the closing time keeps all their time. Keep the list switched on (*Only people on the Candidates tab: Yes*). Without it, an applicant could look at the questions under a made-up number first.
+- ***Settings*** has the password, and the opening and closing times (London time). Nobody can start outside them. Anyone who starts before the closing time keeps all their time. The first page of the site shows these times in the reader's own time zone, so look there to check them. Keep the list switched on (*Only people on the Candidates tab: Yes*). Without it, an applicant could look at the questions under a made-up number first.
 - **A password for each applicant** is safer than a shared one, because a shared one can be passed on. When everyone is on *Candidates*, run `makePasswords` in the script's editor. It fills in the *Own password* column, and each applicant then needs their own.
 
 Changes in the register take effect within a minute. You don't need to deploy again. The register shows the passwords, so share it only with people who may know them.
@@ -60,7 +60,7 @@ Share the folder *For markers (no names)* with the markers, and nothing else.
 
 Edit the file `Paper` in the Apps Script project, run `setup` (it checks the paper, and says if something is wrong), then publish it: **Deploy → Manage deployments**, the pencil, *Version:* **New version**, **Deploy**. The address stays the same. (A **New deployment** would have a new address.) Changes to `Code.gs` are published in the same way.
 
-A paper has a title, the minutes, `checkMinutes` (for checking at the end) and its `parts`, whose minutes must add up. Each part has its `questions`, and may have a `passage` that stays on the screen beside them. A question has an `id`, a `title`, its `text` (HTML), its `marks`, and one of three types:
+A paper has a title, the minutes, `checkMinutes` (for checking at the end) and its `parts`, whose minutes must add up. Each part has its `questions`, and may have a `passage` that stays on the screen beside them. A question has an `id`, a `title`, its `text` (HTML, which can include a table), its `marks`, and one of three types:
 
 | `type` | What the applicant does | What it needs |
 | --- | --- | --- |
