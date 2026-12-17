@@ -133,17 +133,17 @@ function google(opts = {}) {
   };
   const read = (v) => (v === undefined || v === null ? '' : typeof v === 'object' && 'text' in v ? v.text : typeof v === 'object' && 'formula' in v ? '#' + v.formula.slice(0, 12) : v);
   function makeSheet(name) {
-    const s = { name, cells: [], formats: {}, rules: {}, max: 1000 };
+    const s = { name, cells: [], formats: {}, rules: {}, max: 1000, wide: 26 }; // (a new sheet has 1,000 rows and 26 columns)
     const at = (r, c) => (s.cells[r] || [])[c];
     Object.assign(s, {
       getName: () => s.name, setName: (x) => ((s.name = x), s),
       getLastRow() { for (let r = s.cells.length - 1; r > 0; r--) if ((s.cells[r] || []).some((v) => read(v) !== '')) return r; return 0; },
       getLastColumn() { let m = 0; s.cells.forEach((row) => (row || []).forEach((v, c) => { if (read(v) !== '') m = Math.max(m, c); })); return m; },
-      getMaxRows: () => s.max, insertRowsAfter: (r, k) => ((s.max += k), s),
-      setFrozenRows: () => {}, setFrozenColumns: () => {}, setColumnWidth: () => s,
+      getMaxRows: () => s.max, insertRowsAfter: (r, k) => ((s.max += k), s), getMaxColumns: () => s.wide, insertColumnsAfter: (c, k) => ((s.wide += k), s),
+      setFrozenRows: () => {}, setFrozenColumns: () => {}, setColumnWidth(c) { if (c > s.wide) throw new Error('Those columns are out of bounds.'); return s; },
       getRange(r, c, nr = 1, nc = 1) {
         if (r < 1 || c < 1 || nr < 1 || nc < 1) throw new Error('The number of rows or columns in the range must be at least 1.');
-        if (r + nr - 1 > s.max) throw new Error('The coordinates of the range are outside the dimensions of the sheet.');
+        if (r + nr - 1 > s.max || c + nc - 1 > s.wide) throw new Error('The coordinates of the range are outside the dimensions of the sheet.');
         const range = {
           getValues: () => (count('range.getValues'), Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_2, j) => read(at(r + i, c + j))))),
           getValue: () => read(at(r, c)),

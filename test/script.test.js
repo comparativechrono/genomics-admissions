@@ -375,6 +375,17 @@ section('trying it out, and another year');
   g.G.PAPER.criteria.pop();
   g.G.setup();
   check(g.rows('REGISTER_ID', 'Register')[0].includes('C9 words') && g.rows('MARKING_ID', 'Marker 1')[0].length === 9, 'a changed paper changes the headings, as long as nobody has started');
+  // a longer paper, with more headings than the 26 columns of a new sheet
+  const C = g.G.PAPER.parts[2];
+  for (let i = 10; i < 18; i++) C.questions.push(Object.assign({}, C.questions[0], { id: 'C' + i }));
+  g.G.setup();
+  const wide = g.rows('REGISTER_ID', 'Register')[0];
+  check(wide.length > 26 && wide.includes('C17 words') && wide[wide.length - 1] === 'Activity report', `a longer paper gets a wider register (${wide.length} columns)`);
+  g.password(PW);
+  g.anyone();
+  const lone = g.post(begin({ number: 'L0NG', name: 'Long Paper' }));
+  g.post({ do: 'submit', code: lone.code, token: lone.token, password: PW, declared: true, answers: answers(), log: log() });
+  check(g.rows('REGISTER_ID', 'Register')[1][4] === 'Submitted' && g.errors.length === 0, 'and a line as wide: ' + g.errors.join());
   g.G.PAPER.parts[0].questions[0].answer = 'z';
   g.log.length = 0;
   g.G.setup();

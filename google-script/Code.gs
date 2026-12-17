@@ -862,6 +862,8 @@ function headingsFit_() {
 }
 
 function heading_(sheet, titles) {
+  var more = titles.length - sheet.getMaxColumns(); // (a new sheet has 26 columns)
+  if (more > 0) sheet.insertColumnsAfter(sheet.getMaxColumns(), more);
   sheet.getRange(1, 1, 1, titles.length).setValues([titles]).setFontWeight('bold').setWrap(true).setVerticalAlignment('top').setBackground('#dfe8e5');
   sheet.setFrozenRows(1);
 }
