@@ -9,7 +9,7 @@
 window.GMA_CONFIG = {
   /* The address of your Google script's web app. It ends in /exec. Until it is filled in, the practice version works and
      the assessment itself says that it isn't connected yet. */
-  script: '',
+  script: 'https://script.google.com/macros/s/AKfycbzRY5W0yNUizO-1IPKJBxFU3rJmSfOzxcGTpcttGEOa112wYsXMlcBHyZ95nR4MuGR3GQ/exec',
 
   /* What applicants choose from when they sign in. */
   courses: ['MPhil in Genomic Medicine', 'MRes in Genomic Medicine', 'Both courses'],
