@@ -98,6 +98,7 @@ The tests run the real `Code.gs` against stand-ins for Google's services (`test/
 | `assets/js/activity.js` | The record of how an applicant works |
 | `assets/js/link.js` | The line to the Google script, and the practice version's stand-in for it |
 | `assets/js/ideogram.js`, `home.js`, `core.js` | The picture of the time, the first page, and shared helpers |
+| `assets/cambridge-shield.svg` | The shield in the logo, from [genomics.cam](https://github.com/camgenomicmedicine/genomics.cam). The words beside it are at the top of `index.html` and `assessment.html` |
 | `google-script/` | `Code.gs` and its settings, with the set-up guide |
 | `practice/paper.json` | The practice questions |
 | `test/` | The tests, the stand-ins for Google, and the local server |

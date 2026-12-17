@@ -48,6 +48,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .error { color: var(--stop); font-weight: 650; margin: 0.6rem 0; }
 .error:empty { margin: 0; }
 
+/* ---------- the logo, as on genomics.cam: its shield, typefaces and colour ---------- */
+.masthead { max-width: 69rem; margin: 0 auto; padding: 1.2rem 1.5rem 0; }
+.brand { display: flex; align-items: center; gap: 16px; margin: 0; color: #102f3d; }
+.brand img { flex: none; width: 50px; height: 60px; margin-left: -4px; } /* (the file has a margin of its own) */
+.brand-type { font: 22px/1.1 Georgia, serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.brand-type span { display: block; font: 11px/1.7 Arial, Helvetica, sans-serif; letter-spacing: 0.16em; margin-top: 5px; }
+
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; padding: 0.55em 1.1em; border: 1.5px solid var(--edge); border-radius: 0.45em; background: var(--paper); color: var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; cursor: pointer; }
 .btn:hover { border-color: var(--ink); color: var(--ink); }
@@ -99,10 +106,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
    The first page
    ===================================================================== */
 .wide { max-width: 69rem; margin: 0 auto; padding: 0 1.5rem 5rem; }
-.hero { padding: clamp(2.5rem, 7vw, 5rem) 0 1rem; }
+.hero { padding: clamp(1.8rem, 3.4vw, 2.5rem) 0 1rem; }
 .hero .for { color: var(--soft); margin: 0 0 0.6rem; }
 .hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 750; letter-spacing: -0.03em; margin-bottom: 1.3rem; }
-.picture { margin: 2.4rem 0 0.8rem; animation: develop 1.5s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.picture { margin: 1.9rem 0 0.8rem; animation: develop 1.5s cubic-bezier(0.3, 0, 0.2, 1) both; }
 @keyframes develop { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .picture { animation: none; } html { scroll-behavior: auto; } }
 .parts { display: grid; grid-template-columns: var(--columns); gap: 0; line-height: 1.4; }
@@ -111,7 +118,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .part-min { color: var(--soft); }
 .part span:last-child:not(.part-min) { margin-top: 0.35rem; }
 .part:last-child { padding-right: 0; }
-.hero .acts { margin: 2.2rem 0 0.8rem; }
+.hero .acts { margin: 1.7rem 0 0.8rem; }
 .when { color: var(--soft); min-height: 1.6em; }
 .home section { padding-top: 3.2rem; }
 .home section h2 { font-size: clamp(1.6rem, 3.6vw, 2.15rem); margin-bottom: 1rem; }

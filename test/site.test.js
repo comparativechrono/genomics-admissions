@@ -59,6 +59,8 @@ const MIN = 60000;
     await p.evaluate(() => { GMA.config.saveEvery = 1; GMA.app.link.waits = [20, 20, 20, 20]; });
   }
   const go = (p, id) => p.click(`.dot:text-is("${id}")`);
+  /** is the logo on the page, with its picture? */
+  const logo = (p) => p.evaluate(() => { const b = document.querySelector('.brand'), i = b.querySelector('img'); return b.getClientRects().length > 0 && i.complete && i.naturalWidth > 0 && b.textContent.trim() === 'Cambridge Genomic Medicine'; });
   const type = async (p, text, n = 0) => { await p.locator('.box-area').nth(n).click(); await p.keyboard.type(text); };
   const value = (p, n = 0) => p.locator('.box-area').nth(n).inputValue();
   const log = (p) => p.evaluate(() => JSON.parse(JSON.stringify(GMA.app.act.data())));
@@ -70,6 +72,7 @@ const MIN = 60000;
     const p = await person();
     await p.open('index.html');
     check((await p.text('.cannot')).includes('AI of any kind') && (await p.text('.cannot')).includes('improve your English'), 'says that AI is not allowed, for anything');
+    check(await logo(p), 'has the logo at the top');
     check((await p.locator('.parts .part').count()) === 4 && (await p.locator('#picture svg .band').count()) === 8, 'draws the 45 minutes, a band for each question');
     await p.click('#run');
     await p.waitForFunction(() => document.querySelector('#verdict').textContent);
@@ -96,6 +99,7 @@ const MIN = 60000;
   {
     const p = await person();
     await p.open('assessment.html');
+    check(await logo(p), 'the logo is at the top');
     await p.click('button[type=submit]');
     check((await p.text('.error')) === 'Fill in your application number, your full name, your course and the password.', 'what’s missing: ' + (await p.text('.error')));
     await signIn(p, '2000', 'Grace Hopper', 'wrong');
@@ -112,6 +116,7 @@ const MIN = 60000;
     await p.click('.btn.big');
     await p.waitForSelector('.player');
     check((await p.text('.clock')) === '12 min left' && (await p.text('.q-title')).includes('A1'), 'then the clock starts, at question A1');
+    check(!(await logo(p)), 'and the logo makes way for the questions');
     await p.context().close();
   }
 
